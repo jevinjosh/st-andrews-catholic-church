@@ -1,0 +1,143 @@
+// ============================================================
+// DATA: Gallery — 3 categories with placeholder image paths
+// Replace the src paths below with your actual image files.
+// ============================================================
+
+export const galleryData = {
+  interiors: [
+    {
+      id: "int-3381",
+      src: "assets/images/gallery/IMG_3381.jpg",
+      altEn: "Wooden pews and altar area inside St. Andrew's Church",
+      altTa: "புனித அந்திரேயா தேவாலயத்தின் மரப் பீடங்கள் மற்றும் பலிபீடம்",
+      captionEn: "Church Interior",
+      captionTa: "தேவாலயத்தின் உட்புறம்",
+    },
+    {
+      id: "int-3382",
+      src: "assets/images/gallery/IMG_3382.jpg",
+      altEn: "Sanctuary and pews decorated for a church celebration",
+      altTa: "கொண்டாட்டத்திற்காக அலங்கரிக்கப்பட்ட சர்ச்சின் உட்புறம்",
+      captionEn: "Sanctuary and Nave",
+      captionTa: "புனித இடம் மற்றும் நடை",
+    },
+    {
+      id: "int-3383",
+      src: "assets/images/gallery/IMG_3383.jpg",
+      altEn: "Main sanctuary with the sleeping statue of St. Joseph",
+      altTa: "புனித யோசேப்பின் சிறப்பு சிலையுடன் உள்ள பெரும்பீடம்",
+      captionEn: "Sanctuary View",
+      captionTa: "புனித இடத் தோற்றம்",
+    },
+    {
+      id: "int-3384",
+      src: "assets/images/gallery/IMG_3384.jpg",
+      altEn: "Statue of Mother Mary at a side altar",
+      altTa: "பக்கபலிபீடத்தில் அன்னை மரியாவின் சிலை",
+      captionEn: "Our Lady's Shrine",
+      captionTa: "அன்னை மரியா திருத்தலம்",
+    },
+    {
+      id: "int-3385",
+      src: "assets/images/gallery/IMG_3385.jpg",
+      altEn: "Jesus Tomb",
+      altTa: "இயேசுவின் சமாதி",
+      captionEn: "Jesus Tomb",
+      captionTa: "இயேசுவின் சமாதி",
+    },
+    {
+      id: "int-3386",
+      src: "assets/images/gallery/IMG_3386.jpg",
+      altEn: "Statue of St. Andrew with a cross",
+      altTa: "சிலுவையுடன் புனித அந்திரேயா சிலை",
+      captionEn: "St. Andrew with the Cross",
+      captionTa: "சிலுவையுடன் புனித அந்திரேயா",
+    },
+  ],
+  exteriors: [
+    {
+      id: "ext-3398",
+      src: "assets/images/gallery/IMG_3398.jpg",
+      altEn: "Shrine on the church exterior",
+      altTa: "தேவாலய வெளிப்புற திருத்தலம்",
+      captionEn: "Exterior Shrine",
+      captionTa: "வெளிப்புற திருத்தலம்",
+    },
+    {
+      id: "ext-3401",
+      src: "assets/images/gallery/IMG_3401.jpg",
+      altEn: "Crucifix outside St. Andrew's Church",
+      altTa: "புனித அந்திரேயா தேவாலய வெளியில் சிலுவை",
+      captionEn: "Exterior Crucifix",
+      captionTa: "வெளிப்புற சிலுவை",
+    },
+    {
+      id: "ext-3405",
+      src: "assets/images/gallery/IMG_3405.jpg",
+      altEn: "Pieta statue outside St. Andrew's Church",
+      altTa: "புனித அந்திரேயா தேவாலய வெளியில் பீத்தா சிலை",
+      captionEn: "Pieta Statue",
+      captionTa: "பீத்தா சிலை",
+    },
+    {
+      id: "ext-previous-hero",
+      src: "assets/images/church-hero.png",
+      altEn: "Exterior view of St. Andrew's Church",
+      altTa: "புனித அந்திரேயா தேவாலயத்தின் வெளிப்புறத் தோற்றம்",
+      captionEn: "Church Exterior",
+      captionTa: "தேவாலயத்தின் வெளிப்புறம்",
+    },
+  ],
+  // Add event photos to public/assets/images/gallery/ and list them here when available.
+  events: [],
+  convent: [
+    {
+      id: "convent-4",
+      src: "assets/images/gallery/convent-IMG_3400.jpg",
+      altEn: "Convent sisters group photo",
+      altTa: "கன்னியர் மட சகோதரிகள் குழுப் புகைப்படம்",
+      captionEn: "Convent Community",
+      captionTa: "கன்னியர் மட சமூகம்",
+    },
+    {
+      id: "convent-1",
+      src: "assets/images/gallery/convent-IMG_3182.jpg",
+      altEn: "Convent photo",
+      altTa: "கன்னியர் மட புகைப்படம்",
+      captionEn: "Convent View",
+      captionTa: "கன்னியர் மடத் தோற்றம்",
+    },
+    {
+      id: "convent-2",
+      src: "assets/images/gallery/convent-IMG_3200.jpg",
+      altEn: "Convent photo",
+      altTa: "கன்னியர் மட புகைப்படம்",
+      captionEn: "Convent View",
+      captionTa: "கன்னியர் மடத் தோற்றம்",
+    },
+    {
+      id: "convent-3",
+      src: "assets/images/gallery/convent-IMG_3194.jpg",
+      altEn: "Convent photo",
+      altTa: "கன்னியர் மட புகைப்படம்",
+      captionEn: "Convent View",
+      captionTa: "கன்னியர் மடத் தோற்றம்",
+    },
+    {
+      id: "convent-6",
+      src: "assets/images/gallery/convent-IMG_3192.jpg",
+      altEn: "Convent photo",
+      altTa: "கன்னியர் மட புகைப்படம்",
+      captionEn: "Convent View",
+      captionTa: "கன்னியர் மடத் தோற்றம்",
+    },
+    {
+      id: "convent-5",
+      src: "assets/images/gallery/convent-IMG_3190.jpg",
+      altEn: "Convent photo",
+      altTa: "கன்னியர் மட புகைப்படம்",
+      captionEn: "Convent View",
+      captionTa: "கன்னியர் மடத் தோற்றம்",
+    },
+  ],
+};
