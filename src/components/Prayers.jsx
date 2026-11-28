@@ -1,7 +1,15 @@
 import React from "react";
 import { Cross } from "lucide-react";
+import { FallingLeaves } from "falling-leaves/react";
 import { useLang } from "../context/LanguageContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+
+const MAPLE_SHAPES = ["maple"];
+const LEAF_SIZE = [16, 30];
+const LEAF_SPEED = [0.5, 1.2];
+const LEAF_WIND = [-0.25, 0.65];
+const LEAF_SWAY = [0.4, 1.2];
+const LEAF_ROTATION = [-1.2, 1.2];
 
 const Prayers = () => {
   const { lang, t } = useLang();
@@ -9,6 +17,17 @@ const Prayers = () => {
 
   return (
     <section id="prayers" className="prayers-section" ref={sectionRef} aria-labelledby="prayers-heading">
+      <FallingLeaves
+        shapes={MAPLE_SHAPES}
+        count={28}
+        size={LEAF_SIZE}
+        speed={LEAF_SPEED}
+        wind={LEAF_WIND}
+        sway={LEAF_SWAY}
+        rotationSpeed={LEAF_ROTATION}
+        opacity={0.6}
+        zIndex={2}
+      />
       <div className="container">
         <div className="section-header text-center">
           <span className="eyebrow-label">
