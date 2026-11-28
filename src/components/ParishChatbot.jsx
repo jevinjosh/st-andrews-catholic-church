@@ -49,6 +49,25 @@ function FormattedMessage({ content }) {
         if (!trimmed) {
           return <div key={i} className="parish-chat-spacer" aria-hidden="true" />;
         }
+        // Skip raw markdown table divider rows like | --- | --- |
+        if (/^\|?[\s:-]+\|[\s|:-]*$/.test(trimmed)) {
+          return null;
+        }
+        // Format markdown pipe rows cleanly without raw pipe characters
+        if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+          const cells = trimmed
+            .slice(1, -1)
+            .split("|")
+            .map((cell) => cell.trim())
+            .filter(Boolean);
+          if (cells.length === 0) return null;
+          return (
+            <div key={i} className="parish-chat-bullet">
+              <span className="parish-chat-dot" aria-hidden="true">•</span>
+              <span>{renderInlineFormatting(cells.join(" — "))}</span>
+            </div>
+          );
+        }
         if (/^[-•*]\s+/.test(trimmed)) {
           return (
             <div key={i} className="parish-chat-bullet">

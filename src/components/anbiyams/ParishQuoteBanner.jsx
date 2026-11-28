@@ -27,8 +27,10 @@ const ParishQuoteBanner = () => {
             <img
               src={togetherInChristArt}
               alt=""
+              width={1071}
+              height={800}
               className="anbiyam-quote-art-img"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
           </div>

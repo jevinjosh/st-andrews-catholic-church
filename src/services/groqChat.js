@@ -1,4 +1,4 @@
-import { PARISH_SYSTEM_PROMPT } from "../data/parishKnowledgePrompt";
+import { buildParishSystemPrompt } from "../data/parishKnowledgePrompt";
 
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 const FALLBACK_MODELS = [
@@ -13,7 +13,7 @@ export function isGroqConfigured() {
   return Boolean(key && key.trim() && key.trim() !== "your_groq_api_key_here");
 }
 
-async function requestGroqCompletion({ apiKey, model, messages }) {
+async function requestGroqCompletion({ apiKey, model, systemPrompt, messages }) {
   const response = await fetch(GROQ_ENDPOINT, {
     method: "POST",
     headers: {
@@ -23,9 +23,9 @@ async function requestGroqCompletion({ apiKey, model, messages }) {
     body: JSON.stringify({
       model,
       temperature: 0.35,
-      max_completion_tokens: 900,
+      max_completion_tokens: 650,
       messages: [
-        { role: "system", content: PARISH_SYSTEM_PROMPT },
+        { role: "system", content: systemPrompt },
         ...messages,
       ],
     }),
@@ -69,10 +69,13 @@ export async function askParishGuide(messages) {
     throw error;
   }
 
-  const recentMessages = messages.slice(-12).map((m) => ({
+  // Keep total request payload comfortably under 6,000 chars / tokens
+  const recentMessages = messages.slice(-6).map((m) => ({
     role: m.role,
-    content: m.content,
+    content: String(m.content || "").slice(0, 800),
   }));
+
+  const systemPrompt = buildParishSystemPrompt(recentMessages);
 
   const modelsToTry = configuredModel
     ? [configuredModel, ...FALLBACK_MODELS.filter((m) => m !== configuredModel)]
@@ -81,7 +84,12 @@ export async function askParishGuide(messages) {
   let lastError = null;
   for (const model of modelsToTry) {
     try {
-      return await requestGroqCompletion({ apiKey, model, messages: recentMessages });
+      return await requestGroqCompletion({
+        apiKey,
+        model,
+        systemPrompt,
+        messages: recentMessages,
+      });
     } catch (err) {
       lastError = err;
       const canRetryModel =
