@@ -17,6 +17,7 @@ import Prayers from "./components/Prayers";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
+import ParishChatbot from "./components/ParishChatbot";
 
 const ROUTE_TITLES = {
   "/": "St. Andrew's Catholic Church | Choolai, Chennai — Established 1830",
@@ -56,7 +57,7 @@ function AppContent() {
               <>
                 <Hero />
                 <Clergy />
-                <History />
+                <History isLandingPreview />
                 <Schedule />
                 <Anbiyams />
                 <Ministries />
@@ -87,6 +88,7 @@ function AppContent() {
       </main>
       <Footer />
       <BackToTop />
+      <ParishChatbot />
     </div>
   );
 }

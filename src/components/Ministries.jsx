@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   BookOpen,
   Cross,
   Hammer,
   HeartHandshake,
   Music,
+  Pause,
+  Play,
   Scale,
   Sparkles,
   Users,
@@ -26,21 +28,140 @@ const MINISTRY_ICONS = {
   scale: Scale,
 };
 
-const ministryArt = [
-  "/assets/images/church-hero.png",
-  "/assets/images/church-hero.png",
-  "/assets/images/church-hero.png",
-  "/assets/images/church-hero.png",
-  "/assets/images/church-hero.png",
-  "/assets/images/church-hero.png",
-  "/assets/images/church-hero.png",
-  "/assets/images/church-hero.png",
-];
-
 const Ministries = () => {
   const { lang, t } = useLang();
   const sectionRef = useScrollReveal(0.08);
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Build uniform flat card list (splitting Parish Choir cleanly into English & Tamil Choirs)
+  const ministryCards = useMemo(() => {
+    const list = [];
+    for (const min of ministries) {
+      if (min.id === 7) {
+        list.push({
+          key: "choir-en",
+          icon: "music",
+          image: "/assets/images/english-choir.png",
+          nameEn: "English Choir",
+          nameTa: "ஆங்கில குழுமம்",
+          categoryEn: "Liturgical Music",
+          categoryTa: "வழிபாட்டு இசை",
+          descEn: "A vibrant singing ministry for weekend English liturgies.",
+          descTa: "வார இறுதியில் ஆங்கில வழிபாட்டு சேவைகளுக்கு செழுமையான பாடல் சேவை.",
+          leadersEn: [
+            { role: "Heads", name: "Mr. Kevin Morais & Mr. Leander Morais" },
+          ],
+          leadersTa: [
+            { role: "தலைவர்கள்", name: "திரு. கெவின் மோரைஸ் & திரு. லியாண்டர் மோரைஸ்" },
+          ],
+        });
+        list.push({
+          key: "choir-ta",
+          icon: "music",
+          image: "/assets/images/tamil-choir.png",
+          nameEn: "Tamil Choir",
+          nameTa: "தமிழ் குழுமம்",
+          categoryEn: "Liturgical Music",
+          categoryTa: "வழிபாட்டு இசை",
+          descEn: "Sacred hymns and devotionals for Tamil Masses and feasts.",
+          descTa: "தமிழ் திருப்பலிகள் மற்றும் திருவிழாக்களுக்கான புனிதப் பாடல்கள்.",
+          leadersEn: [
+            { role: "Heads", name: "Mr. Francis & Mr. Joseph Peter Rayan" },
+          ],
+          leadersTa: [
+            { role: "தலைவர்கள்", name: "திரு. பிரான்சிஸ் & திரு. ஜோசப் பீட்டர் ரயன்" },
+          ],
+        });
+        continue;
+      }
+
+      const image =
+        min.id === 2
+          ? "/assets/images/youth-ministry.jpe"
+          : min.id === 4
+            ? "/assets/images/christian-workers-movement.png"
+            : "/assets/images/church-hero.png";
+
+      list.push({
+        key: `min-${min.id}`,
+        icon: min.icon,
+        image,
+        nameEn: min.nameEn,
+        nameTa: min.nameTa,
+        categoryEn: min.categoryEn,
+        categoryTa: min.categoryTa,
+        descEn: min.descEn,
+        descTa: min.descTa,
+        leadersEn: min.leadersEn,
+        leadersTa: min.leadersTa,
+      });
+    }
+    return list;
+  }, []);
+
+  const renderCard = (card, isDuplicate = false) => {
+    const name = lang === "en" ? card.nameEn : card.nameTa;
+    const category = lang === "en" ? card.categoryEn : card.categoryTa;
+    const desc = lang === "en" ? card.descEn : card.descTa;
+    const leaders = lang === "en" ? card.leadersEn : card.leadersTa;
+    const CardIcon = MINISTRY_ICONS[card.icon] || Cross;
+
+    return (
+      <article
+        key={`${card.key}${isDuplicate ? "-dup" : ""}`}
+        className="ministry-card"
+        aria-hidden={isDuplicate || undefined}
+      >
+        <div
+          className="showcase-card-bg"
+          style={{ backgroundImage: `url('${card.image}')` }}
+          aria-hidden="true"
+        />
+        <div className="showcase-card-blur" aria-hidden="true" />
+
+        <button
+          type="button"
+          className="ministry-image-trigger"
+          tabIndex={isDuplicate ? -1 : 0}
+          aria-label={t(`Enlarge ${name} image`, `${name} படத்தை பெரிதாக்கு`)}
+          onClick={() => setLightboxImage({ image: card.image, alt: name })}
+        >
+          <span className="zoom-hint-badge" aria-hidden="true">
+            <ZoomIn size={15} />
+          </span>
+        </button>
+
+        <div className="ministry-overlay">
+          <div className="ministry-card-top">
+            <div className="ministry-icon-badge" aria-hidden="true">
+              <CardIcon size={18} />
+            </div>
+            <span className="ministry-category">{category}</span>
+          </div>
+
+          <h3 className="ministry-name">{name}</h3>
+          <p className="ministry-desc">{desc}</p>
+
+          {leaders.length > 0 && (
+            <div className="ministry-leadership">
+              <span className="leadership-label">
+                {t("Leadership:", "பொறுப்பாளர்கள்:")}
+              </span>
+              <ul className="leaders-list">
+                {leaders.map((ldr, idx) => (
+                  <li key={idx} className="leader-item">
+                    {ldr.role && <span className="leader-role">{ldr.role}:</span>}
+                    <strong className="leader-name">{ldr.name}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  };
 
   return (
     <section id="ministries" className="ministries-section" ref={sectionRef} aria-labelledby="ministries-heading">
@@ -61,147 +182,31 @@ const Ministries = () => {
           </p>
         </div>
 
-        <div className="ministries-grid">
-          {ministries.map((min, index) => {
-            const name = lang === "en" ? min.nameEn : min.nameTa;
-            const category = lang === "en" ? min.categoryEn : min.categoryTa;
-            const desc = lang === "en" ? min.descEn : min.descTa;
-            const leaders = lang === "en" ? min.leadersEn : min.leadersTa;
-            const image =
-              min.id === 2
-                ? "/assets/images/youth-ministry.jpe"
-                : min.id === 4
-                  ? "/assets/images/christian-workers-movement.png"
-                  : ministryArt[index];
-
-            if (min.id === 7) {
-              const englishChoirImage = "/assets/images/english-choir.png";
-              const tamilChoirImage = "/assets/images/tamil-choir.png";
-              return (
-                <div key={min.id} className="ministry-choir-pair">
-                  <div
-                    className="ministry-card choir-panel"
-                    style={{ "--ministry-image": `url('${englishChoirImage}')` }}
-                  >
-                    <button
-                      type="button"
-                      className="ministry-image-trigger"
-                      aria-label={t("Enlarge English Choir image", "ஆங்கில குழுமப் படத்தை பெரிதாக்கு")}
-                      onClick={() => setLightboxImage({ image: englishChoirImage, alt: t("English Choir", "ஆங்கில குழுமம்") })}
-                    >
-                      <span className="zoom-hint-badge" aria-hidden="true">
-                        <ZoomIn size={15} />
-                      </span>
-                    </button>
-                    <div className="ministry-overlay">
-                      <div className="ministry-card-top">
-                        <div className="ministry-icon-badge" aria-hidden="true">
-                          <Music size={22} />
-                        </div>
-                        <span className="ministry-category">{t("Liturgical Music", "வழிபாட்டு இசை")}</span>
-                      </div>
-                      <h3 className="ministry-name">{t("English Choir", "ஆங்கில குழுமம்")}</h3>
-                      <p className="ministry-desc">{t("A vibrant singing ministry for weekend English liturgies.", "வார இறுதியில் ஆங்கில வழிபாட்டு சேவைகளுக்கு செழுமையான பாடல் சேவை.")}</p>
-                      <div className="ministry-leadership choir-leadership">
-                        <span className="leadership-label">{t("Heads:", "தலைவர்கள்:")}</span>
-                        <ul className="leaders-list">
-                          <li className="leader-item"><strong className="leader-name">{t("Mr. Kevin Morais", "திரு. கெவின் மோரைஸ்")}</strong></li>
-                          <li className="leader-item"><strong className="leader-name">{t("Mr. Leander Morais", "திரு. லியாண்டர் மோரைஸ்")}</strong></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    className="ministry-card choir-panel"
-                    style={{ "--ministry-image": `url('${tamilChoirImage}')` }}
-                  >
-                    <button
-                      type="button"
-                      className="ministry-image-trigger"
-                      aria-label={t("Enlarge Tamil Choir image", "தமிழ் குழுமப் படத்தை பெரிதாக்கு")}
-                      onClick={() => setLightboxImage({ image: tamilChoirImage, alt: t("Tamil Choir", "தமிழ் குழுமம்") })}
-                    >
-                      <span className="zoom-hint-badge" aria-hidden="true">
-                        <ZoomIn size={15} />
-                      </span>
-                    </button>
-                    <div className="ministry-overlay">
-                      <div className="ministry-card-top">
-                        <div className="ministry-icon-badge" aria-hidden="true">
-                          <Music size={22} />
-                        </div>
-                        <span className="ministry-category">{t("Liturgical Music", "வழிபாட்டு இசை")}</span>
-                      </div>
-                      <h3 className="ministry-name">{t("Tamil Choir", "தமிழ் குழுமம்")}</h3>
-                      <p className="ministry-desc">{t("Sacred hymns and devotionals for Tamil Masses and feasts.", "தமிழ் திருப்பலிகள் மற்றும் திருவிழாக்களுக்கான புனிதப் பாடல்கள்.")}</p>
-                      <div className="ministry-leadership choir-leadership">
-                        <span className="leadership-label">{t("Heads:", "தலைவர்கள்:")}</span>
-                        <ul className="leaders-list">
-                          <li className="leader-item"><strong className="leader-name">{t("Mr. Francis", "திரு. பிரான்சிஸ்")}</strong></li>
-                          <li className="leader-item"><strong className="leader-name">{t("Mr. Joseph Peter Rayan", "திரு. ஜோசப் பீட்டர் ரயன்")}</strong></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            }
-
-            return (
-              <div
-                key={min.id}
-                className={`ministry-card stagger-fade-in-up${min.id === 8 ? " ministry-commission-card" : ""}`}
-                style={{
-                  animationDelay: `${index * 0.1}s`,
-                  "--ministry-image": `url('${image}')`,
-                }}
-              >
-                <button
-                  type="button"
-                  className="ministry-image-trigger"
-                  aria-label={t(`Enlarge ${name} image`, `${name} படத்தை பெரிதாக்கு`)}
-                  onClick={() => setLightboxImage({ image, alt: name })}
-                >
-                  <span className="zoom-hint-badge" aria-hidden="true">
-                    <ZoomIn size={15} />
-                  </span>
-                </button>
-                <div className="ministry-overlay">
-                  <div className="ministry-card-top">
-                    <div className="ministry-icon-badge" aria-hidden="true">
-                      {(() => {
-                        const MinistryIcon = MINISTRY_ICONS[min.icon] || Cross;
-                        return <MinistryIcon size={22} />;
-                      })()}
-                    </div>
-                    <span className="ministry-category">{category}</span>
-                  </div>
-
-                  <h3 className="ministry-name">{name}</h3>
-                  <p className="ministry-desc">{desc}</p>
-
-                  {leaders.length > 0 && (
-                    <div className="ministry-leadership">
-                      <span className="leadership-label">
-                        {t("Leadership / Office Bearers:", "பொறுப்பாளர்கள்:")}
-                      </span>
-                      <ul className="leaders-list">
-                        {leaders.map((ldr, lIndex) => (
-                          <li key={lIndex} className="leader-item">
-                            <span className="leader-role">{ldr.role}:</span>
-                            <strong className="leader-name">{ldr.name}</strong>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+        <div className="showcase-controls-row">
+          <button
+            type="button"
+            className="showcase-pause-btn"
+            onClick={() => setIsPaused((prev) => !prev)}
+            aria-pressed={isPaused}
+          >
+            {isPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+            <span>
+              {isPaused
+                ? t("Resume Scroll", "சுழற்சியைத் தொடர்")
+                : t("Pause Scroll", "சுழற்சியை நிறுத்து")}
+            </span>
+          </button>
         </div>
       </div>
+
+      {/* Smooth Left-to-Right Horizontal Showcase */}
+      <div className={`parish-marquee-viewport${isPaused ? " paused" : ""}`}>
+        <div className="parish-marquee-track parish-marquee-track--ministries">
+          {ministryCards.map((card) => renderCard(card, false))}
+          {ministryCards.map((card) => renderCard(card, true))}
+        </div>
+      </div>
+
       {lightboxImage && (
         <ImageLightbox
           image={lightboxImage.image}

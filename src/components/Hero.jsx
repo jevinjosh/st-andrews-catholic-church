@@ -1,6 +1,14 @@
 import React from "react";
+import { FallingLeaves } from "falling-leaves/react";
 import { ArrowRight, Cross, HeartHandshake } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
+
+const HERO_MAPLE_SHAPES = ["maple"];
+const HERO_LEAF_SIZE = [16, 30];
+const HERO_LEAF_SPEED = [0.55, 1.3];
+const HERO_LEAF_WIND = [-0.25, 0.7];
+const HERO_LEAF_SWAY = [0.45, 1.25];
+const HERO_LEAF_ROTATION = [-1.2, 1.2];
 
 const Hero = () => {
   const { t } = useLang();
@@ -24,6 +32,18 @@ const Hero = () => {
         />
         <div className="hero-overlay"></div>
       </div>
+
+      <FallingLeaves
+        shapes={HERO_MAPLE_SHAPES}
+        count={24}
+        size={HERO_LEAF_SIZE}
+        speed={HERO_LEAF_SPEED}
+        wind={HERO_LEAF_WIND}
+        sway={HERO_LEAF_SWAY}
+        rotationSpeed={HERO_LEAF_ROTATION}
+        opacity={0.68}
+        zIndex={2}
+      />
 
       <div className="container hero-content">
         <div className="hero-eyebrow animate-fade-in-up delay-1">

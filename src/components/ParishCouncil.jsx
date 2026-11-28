@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Award, Bird, Briefcase, ClipboardList, Cross, PenLine, Users, ZoomIn } from "lucide-react";
+import { Award, Bird, Briefcase, ClipboardList, Cross, Pause, PenLine, Play, Users, ZoomIn } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import ImageLightbox from "./ImageLightbox";
@@ -14,6 +14,7 @@ const COUNCIL_MEMBERS = [
     designationTa: "பங்குத்தந்தை",
     Icon: Cross,
     isPrimary: true,
+    image: "/assets/images/clergy/parish-priest.jpg",
   },
   {
     roleEn: "Vice President",
@@ -79,6 +80,57 @@ const ParishCouncil = () => {
   const { lang, t } = useLang();
   const sectionRef = useScrollReveal(0.08);
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const renderMemberCard = (member, idx, isDuplicate = false) => {
+    const hasCustomImage = Boolean(member.image);
+    const image = member.image || "/assets/images/church-hero.png";
+    const name = lang === "en" ? member.nameEn : member.nameTa;
+    const MemberIcon = member.Icon;
+
+    return (
+      <article
+        key={`${idx}${isDuplicate ? "-dup" : ""}`}
+        className={`council-card${member.isPrimary ? " council-card--primary" : ""}`}
+        aria-hidden={isDuplicate || undefined}
+      >
+        <div
+          className="showcase-card-bg"
+          style={{ backgroundImage: `url('${image}')` }}
+          aria-hidden="true"
+        />
+        <div className="showcase-card-blur" aria-hidden="true" />
+
+        {!hasCustomImage && (
+          <span className="council-icon-circle" aria-hidden="true">
+            <MemberIcon size={22} />
+          </span>
+        )}
+
+        <button
+          type="button"
+          className="council-image-trigger"
+          tabIndex={isDuplicate ? -1 : 0}
+          aria-label={t(`Enlarge ${name} image`, `${name} படத்தை பெரிதாக்கு`)}
+          onClick={() => setLightboxImage({ image, alt: name })}
+        >
+          <span className="zoom-hint-badge" aria-hidden="true">
+            <ZoomIn size={15} />
+          </span>
+        </button>
+
+        <div className="council-meta">
+          <span className="council-role-badge">
+            {lang === "en" ? member.roleEn : member.roleTa}
+          </span>
+          <h3 className="council-name">{name}</h3>
+          <p className="council-designation">
+            {lang === "en" ? member.designationEn : member.designationTa}
+          </p>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <section id="parish-council" className="council-section" ref={sectionRef} aria-labelledby="council-heading">
@@ -99,48 +151,31 @@ const ParishCouncil = () => {
           </p>
         </div>
 
-        <div className="council-grid">
-          {COUNCIL_MEMBERS.map((member, idx) => {
-            const image = member.image || "/assets/images/church-hero.png";
-            const name = lang === "en" ? member.nameEn : member.nameTa;
-            const MemberIcon = member.Icon;
-            return (
-              <div key={idx} className={`council-card${member.isPrimary ? " primary-council-card" : ""}`}>
-                <div
-                  className="council-image-panel"
-                  style={{ "--council-image": `url('${image}')` }}
-                  aria-hidden="true"
-                >
-                  {!member.image && (
-                    <span className="council-icon-circle">
-                      <MemberIcon size={24} />
-                    </span>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  className="council-image-trigger"
-                  aria-label={t(`Enlarge ${name} image`, `${name} படத்தை பெரிதாக்கு`)}
-                  onClick={() => setLightboxImage({ image, alt: name })}
-                >
-                  <span className="zoom-hint-badge" aria-hidden="true">
-                    <ZoomIn size={15} />
-                  </span>
-                </button>
-                <div className="council-meta">
-                  <span className="council-role-badge">
-                    {lang === "en" ? member.roleEn : member.roleTa}
-                  </span>
-                  <h3 className="council-name">{name}</h3>
-                  <p className="council-designation">
-                    {lang === "en" ? member.designationEn : member.designationTa}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+        <div className="showcase-controls-row">
+          <button
+            type="button"
+            className="showcase-pause-btn"
+            onClick={() => setIsPaused((prev) => !prev)}
+            aria-pressed={isPaused}
+          >
+            {isPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+            <span>
+              {isPaused
+                ? t("Resume Scroll", "சுழற்சியைத் தொடர்")
+                : t("Pause Scroll", "சுழற்சியை நிறுத்து")}
+            </span>
+          </button>
         </div>
       </div>
+
+      {/* Smooth Left-to-Right Horizontal Showcase */}
+      <div className={`parish-marquee-viewport${isPaused ? " paused" : ""}`}>
+        <div className="parish-marquee-track parish-marquee-track--council">
+          {COUNCIL_MEMBERS.map((member, idx) => renderMemberCard(member, idx, false))}
+          {COUNCIL_MEMBERS.map((member, idx) => renderMemberCard(member, idx, true))}
+        </div>
+      </div>
+
       {lightboxImage && (
         <ImageLightbox
           image={lightboxImage.image}
