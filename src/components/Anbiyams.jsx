@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { ChevronDown, ChevronUp, Home, Map, MapPin, Search, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Home, MapPin, Navigation, Search, X } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { anbiyams } from "../data/anbiyams";
 import { useScrollReveal } from "../hooks/useScrollReveal";
@@ -53,6 +53,95 @@ const Anbiyams = () => {
       `${cleanStreet}, Choolai, Chennai, Tamil Nadu 600007, India`
     )}`;
   };
+
+  const renderAnbiyamCard = (anbiyam) => {
+    const isExpanded = expandedId === anbiyam.id || searchQuery.trim().length > 0;
+    const primaryName = lang === "en" ? anbiyam.nameEn : anbiyam.nameTa;
+    const secondaryName = lang === "en" ? anbiyam.nameTa : anbiyam.nameEn;
+
+    return (
+      <div
+        key={anbiyam.id}
+        className={`anbiyam-card accordion-card${isExpanded ? " expanded" : ""}`}
+      >
+        <button
+          type="button"
+          className="anbiyam-header"
+          onClick={() => toggleAccordion(anbiyam.id)}
+          aria-expanded={isExpanded}
+          aria-controls={`anbiyam-panel-${anbiyam.id}`}
+        >
+          <div className="anbiyam-number-badge">{anbiyam.id}</div>
+          <div className="anbiyam-titles">
+            <h3 className="anbiyam-name">
+              {highlightText(primaryName, searchQuery)}
+            </h3>
+            <span className="anbiyam-subname">
+              {highlightText(secondaryName, searchQuery)}
+            </span>
+          </div>
+          <div className="anbiyam-count-pill">
+            <span>{anbiyam.streets.length}</span>
+            <small>{t("streets", "தெருக்கள்")}</small>
+          </div>
+          <span className="accordion-chevron" aria-hidden="true">
+            {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </span>
+        </button>
+
+        <div
+          id={`anbiyam-panel-${anbiyam.id}`}
+          className={`accordion-collapse${isExpanded ? " open" : ""}`}
+          aria-hidden={!isExpanded}
+        >
+          <div className="anbiyam-body">
+            <div className="streets-heading">
+              <span>{t("Streets Covered:", "உள்ளடங்கிய தெருக்கள்:")}</span>
+            </div>
+            <ul className="street-list">
+              {anbiyam.streets.map((st, sIndex) => {
+                const streetLabel = lang === "en" ? st.en : st.ta;
+                const subLabel = lang === "en" ? st.ta : st.en;
+                return (
+                  <li key={sIndex} className="street-item">
+                    <div className="street-details">
+                      <MapPin className="street-bullet" size={16} aria-hidden="true" />
+                      <div>
+                        <span className="street-name">
+                          {highlightText(streetLabel, searchQuery)}
+                        </span>
+                        <span className="street-alt-name">
+                          {highlightText(subLabel, searchQuery)}
+                        </span>
+                      </div>
+                    </div>
+                    <a
+                      href={getMapLink(st.en)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="map-btn map-button-reveal"
+                      title={t(
+                        `View ${st.en} on Google Maps`,
+                        `கூகிள் வரைபடத்தில் ${st.ta} காண்க`
+                      )}
+                      aria-label={`View ${st.en} on map`}
+                    >
+                      <Navigation className="map-icon" size={14} aria-hidden="true" />
+                      <span className="map-text">{t("Map", "வரைபடம்")}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const splitIndex = Math.ceil(filteredAnbiyams.length / 2);
+  const leftColumnAnbiyams = filteredAnbiyams.slice(0, splitIndex);
+  const rightColumnAnbiyams = filteredAnbiyams.slice(splitIndex);
 
   return (
     <section id="anbiyams" className="anbiyams-section" ref={sectionRef} aria-labelledby="anbiyams-heading">
@@ -108,9 +197,9 @@ const Anbiyams = () => {
           </div>
         </div>
 
-        {/* Anbiyams Accordion Grid */}
-        <div className="anbiyams-grid">
-          {filteredAnbiyams.length === 0 ? (
+        {/* Anbiyams Two-Column Accordion Layout */}
+        {filteredAnbiyams.length === 0 ? (
+          <div className="anbiyams-grid">
             <div className="no-results-box">
               <Home className="no-results-icon" size={44} aria-hidden="true" />
               <p>
@@ -126,93 +215,19 @@ const Anbiyams = () => {
                 {t("Clear Search", "தேடலை அழிக்கவும்")}
               </button>
             </div>
-          ) : (
-            filteredAnbiyams.map((anbiyam) => {
-              const isExpanded = expandedId === anbiyam.id || searchQuery.trim().length > 0;
-              const primaryName = lang === "en" ? anbiyam.nameEn : anbiyam.nameTa;
-              const secondaryName = lang === "en" ? anbiyam.nameTa : anbiyam.nameEn;
-
-              return (
-                <div
-                  key={anbiyam.id}
-                  className={`anbiyam-card accordion-card${isExpanded ? " expanded" : ""}`}
-                >
-                  <button
-                    type="button"
-                    className="anbiyam-header"
-                    onClick={() => toggleAccordion(anbiyam.id)}
-                    aria-expanded={isExpanded}
-                    aria-controls={`anbiyam-panel-${anbiyam.id}`}
-                  >
-                    <div className="anbiyam-number-badge">{anbiyam.id}</div>
-                    <div className="anbiyam-titles">
-                      <h3 className="anbiyam-name">
-                        {highlightText(primaryName, searchQuery)}
-                      </h3>
-                      <span className="anbiyam-subname">
-                        {highlightText(secondaryName, searchQuery)}
-                      </span>
-                    </div>
-                    <div className="anbiyam-count-pill">
-                      <span>{anbiyam.streets.length}</span>
-                      <small>{t("streets", "தெருக்கள்")}</small>
-                    </div>
-                    <span className="accordion-chevron" aria-hidden="true">
-                      {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                    </span>
-                  </button>
-
-                  <div
-                    id={`anbiyam-panel-${anbiyam.id}`}
-                    className={`accordion-collapse${isExpanded ? " open" : ""}`}
-                    aria-hidden={!isExpanded}
-                  >
-                    <div className="anbiyam-body">
-                      <div className="streets-heading">
-                        <span>{t("Streets Covered:", "உள்ளடங்கிய தெருக்கள்:")}</span>
-                      </div>
-                      <ul className="street-list">
-                        {anbiyam.streets.map((st, sIndex) => {
-                          const streetLabel = lang === "en" ? st.en : st.ta;
-                          const subLabel = lang === "en" ? st.ta : st.en;
-                          return (
-                            <li key={sIndex} className="street-item">
-                              <div className="street-details">
-                                <MapPin className="street-bullet" size={16} aria-hidden="true" />
-                                <div>
-                                  <span className="street-name">
-                                    {highlightText(streetLabel, searchQuery)}
-                                  </span>
-                                  <span className="street-alt-name">
-                                    {highlightText(subLabel, searchQuery)}
-                                  </span>
-                                </div>
-                              </div>
-                              <a
-                                href={getMapLink(st.en)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="map-btn map-button-reveal"
-                                title={t(
-                                  `View ${st.en} on Google Maps`,
-                                  `கூகிள் வரைபடத்தில் ${st.ta} காண்க`
-                                )}
-                                aria-label={`View ${st.en} on map`}
-                              >
-                                <Map className="map-icon" size={14} aria-hidden="true" />
-                                <span className="map-text">{t("Map", "வரைபடம்")}</span>
-                              </a>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className={`anbiyams-grid${rightColumnAnbiyams.length === 0 ? " single-col" : ""}`}>
+            <div className="anbiyams-column">
+              {leftColumnAnbiyams.map(renderAnbiyamCard)}
+            </div>
+            {rightColumnAnbiyams.length > 0 && (
+              <div className="anbiyams-column">
+                {rightColumnAnbiyams.map(renderAnbiyamCard)}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,11 +1,66 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { animate, createScope, onScroll } from "animejs";
 import { BellRing, CalendarDays, Cross, Sun } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const Schedule = () => {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   const sectionRef = useScrollReveal(0.1);
+  const gridRef = useRef(null);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) return;
+
+    const clearTransform = (selector) => {
+      grid.querySelectorAll(selector).forEach((el) => {
+        el.style.removeProperty("transform");
+      });
+    };
+
+    const scope = createScope({ root: gridRef }).add(() => {
+      const scrollTrigger = () =>
+        onScroll({
+          target: grid,
+          enter: "bottom-=60 top",
+          leave: "top bottom",
+          sync: "restart complete restart reset",
+          repeat: true,
+        });
+
+      animate(".schedule-card", {
+        opacity: [0, 1],
+        y: (_el, index) => [56 + index * 22, 0],
+        x: (_el, index, targets) => [(index - (targets.length - 1) / 2) * 44, 0],
+        rotate: (_el, index) => [(index % 2 === 0 ? -1 : 1) * (4 - index * 0.6), 0],
+        scale: (_el, index) => [0.88 + index * 0.02, 1],
+        duration: (_el, index) => 850 + index * 130,
+        delay: (_el, index) => index * 140,
+        ease: "outBack(1.2)",
+        autoplay: scrollTrigger(),
+        onComplete: () => clearTransform(".schedule-card"),
+      });
+
+      animate(".schedule-icon", {
+        rotate: (_el, index) => [index % 2 === 0 ? -35 : 35, 0],
+        scale: (_el, index) => [0.6 + index * 0.06, 1],
+        duration: (_el, index) => 700 + index * 90,
+        delay: (_el, index) => 220 + index * 140,
+        ease: "outBack(1.8)",
+        autoplay: scrollTrigger(),
+        onComplete: () => clearTransform(".schedule-icon"),
+      });
+    });
+
+    return () => scope.revert();
+  }, []);
 
   return (
     <section id="schedule" className="schedule-section" ref={sectionRef} aria-labelledby="schedule-heading">
@@ -26,16 +81,14 @@ const Schedule = () => {
           </p>
         </div>
 
-        {/* Schedule Cards Grid */}
-        <div className="schedule-grid">
-          {/* Sunday Masses Card */}
-          <div className="schedule-card highlight-card card-lift">
+        {/* Schedule Columns Row */}
+        <div className="schedule-grid" ref={gridRef}>
+          {/* Sunday Masses */}
+          <article className="schedule-card schedule-warm-amber">
             <div className="schedule-card-header">
               <Sun className="schedule-icon" aria-hidden="true" />
-              <div>
-                <h3 className="schedule-card-title">{t("Sunday Masses", "ஞாயிறு திருப்பலிகள்")}</h3>
-                <span className="schedule-badge">{t("Weekly Worship", "வாராந்திர வழிபாடு")}</span>
-              </div>
+              <span className="schedule-badge">{t("Weekly Worship", "வாராந்திர வழிபாடு")}</span>
+              <h3 className="schedule-card-title">{t("Sunday Masses", "ஞாயிறு திருப்பலிகள்")}</h3>
             </div>
             <div className="schedule-card-body">
               <ul className="time-list">
@@ -69,16 +122,14 @@ const Schedule = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          {/* Weekday Masses Card */}
-          <div className="schedule-card card-lift">
+          {/* Weekday Masses */}
+          <article className="schedule-card schedule-warm-terracotta">
             <div className="schedule-card-header">
               <CalendarDays className="schedule-icon" aria-hidden="true" />
-              <div>
-                <h3 className="schedule-card-title">{t("Weekday & Saturday Masses", "வார நாட்கள் மற்றும் சனிக்கிழமை")}</h3>
-                <span className="schedule-badge badge-burgundy">{t("Daily Mass", "தினசரி திருப்பலி")}</span>
-              </div>
+              <span className="schedule-badge badge-burgundy">{t("Daily Mass", "தினசரி திருப்பலி")}</span>
+              <h3 className="schedule-card-title">{t("Weekday & Saturday Masses", "வார நாட்கள் மற்றும் சனிக்கிழமை")}</h3>
             </div>
             <div className="schedule-card-body">
               <ul className="time-list">
@@ -103,16 +154,14 @@ const Schedule = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          {/* Eucharistic Adoration Card */}
-          <div className="schedule-card card-lift">
+          {/* Eucharistic Adoration */}
+          <article className="schedule-card schedule-warm-gold">
             <div className="schedule-card-header">
               <Cross className="schedule-icon" aria-hidden="true" />
-              <div>
-                <h3 className="schedule-card-title">{t("Eucharistic Adoration", "நற்கருணை ஆராதனை")}</h3>
-                <span className="schedule-badge badge-gold">{t("Holy Adoration", "பரிசுத்த ஆராதனை")}</span>
-              </div>
+              <span className="schedule-badge badge-gold">{t("Holy Adoration", "பரிசுத்த ஆராதனை")}</span>
+              <h3 className="schedule-card-title">{t("Eucharistic Adoration", "நற்கருணை ஆராதனை")}</h3>
             </div>
             <div className="schedule-card-body">
               <ul className="time-list">
@@ -147,19 +196,17 @@ const Schedule = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          {/* St. Andrew's Special Car Procession Card */}
-          <div className="schedule-card procession-card card-lift">
+          {/* St. Andrew's Special Car Procession */}
+          <article className="schedule-card procession-card schedule-warm-rose">
             <div className="schedule-card-header">
               <BellRing className="schedule-icon" aria-hidden="true" />
-              <div>
-                <h3 className="schedule-card-title">{t("Monthly Car Procession", "மாதாந்திர தேர்பவனி")}</h3>
-                <span className="schedule-badge badge-red">{t("Every 30th", "ஒவ்வொரு 30-ஆம் தேதியும்")}</span>
-              </div>
+              <span className="schedule-badge badge-red">{t("Every 30th", "ஒவ்வொரு 30-ஆம் தேதியும்")}</span>
+              <h3 className="schedule-card-title">{t("Monthly Car Procession", "மாதாந்திர தேர்பவனி")}</h3>
             </div>
             <div className="schedule-card-body procession-body">
-              <div className="procession-badge-date">
+              <div className="procession-date-inline">
                 <span className="procession-day">{t("30th", "30")}</span>
                 <span className="procession-month">{t("Every Month", "ஒவ்வொரு மாதமும்")}</span>
               </div>
@@ -176,7 +223,7 @@ const Schedule = () => {
                 </p>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
