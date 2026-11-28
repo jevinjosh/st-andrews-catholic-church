@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 
 const BackToTop = () => {
@@ -27,7 +28,7 @@ const BackToTop = () => {
       aria-label={t("Back to top", "மேலே செல்ல")}
       title={t("Back to top", "மேலே செல்ல")}
     >
-      <span className="back-arrow" aria-hidden="true">▲</span>
+      <ArrowUp className="back-arrow" size={20} aria-hidden="true" />
     </button>
   );
 };

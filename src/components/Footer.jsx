@@ -1,7 +1,23 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Cross, Mail, Map, MapPin, Phone } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { SITE_CONFIG, SOCIAL_LINKS } from "../data/config";
+
+const InstagramIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+const YoutubeIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+    <path d="m10 15 5-3-5-3v6Z" />
+  </svg>
+);
 
 const Footer = () => {
   const { lang, t } = useLang();
@@ -20,7 +36,7 @@ const Footer = () => {
           {/* Column 1: Parish Identity */}
           <div className="footer-col footer-identity">
             <div className="footer-brand">
-              <span className="footer-cross" aria-hidden="true">✝</span>
+              <Cross className="footer-cross" size={26} strokeWidth={2} aria-hidden="true" />
               <div>
                 <h3 className="footer-title">St. Andrew's Church</h3>
                 <span className="footer-sub">
@@ -47,14 +63,16 @@ const Footer = () => {
                     className="social-icon-btn"
                     aria-label="Instagram"
                   >
-                    📷 Instagram
+                    <InstagramIcon />
+                    <span>Instagram</span>
                   </a>
                 ) : (
                   <span
                     className="social-icon-btn disabled"
                     title={t("Instagram link coming soon", "இன்ஸ்டாகிராம் இணைப்பு விரைவில்")}
                   >
-                    📷 Instagram
+                    <InstagramIcon />
+                    <span>Instagram</span>
                   </span>
                 )}
 
@@ -66,14 +84,16 @@ const Footer = () => {
                     className="social-icon-btn"
                     aria-label="YouTube"
                   >
-                    ▶️ YouTube
+                    <YoutubeIcon />
+                    <span>YouTube</span>
                   </a>
                 ) : (
                   <span
                     className="social-icon-btn disabled"
                     title={t("YouTube link coming soon", "யூடியூப் இணைப்பு விரைவில்")}
                   >
-                    ▶️ YouTube
+                    <YoutubeIcon />
+                    <span>YouTube</span>
                   </span>
                 )}
               </div>
@@ -176,15 +196,18 @@ const Footer = () => {
           <div className="footer-col">
             <h4 className="footer-heading">{t("Parish Office", "பங்கு அலுவலகம்")}</h4>
             <address className="footer-address not-italic">
-              <p>📍 {lang === "en" ? SITE_CONFIG.addressEn : SITE_CONFIG.addressTa}</p>
-              <p>
-                📞{" "}
+              <p className="footer-address-row">
+                <MapPin className="footer-contact-icon" size={15} aria-hidden="true" />
+                <span>{lang === "en" ? SITE_CONFIG.addressEn : SITE_CONFIG.addressTa}</span>
+              </p>
+              <p className="footer-address-row">
+                <Phone className="footer-contact-icon" size={15} aria-hidden="true" />
                 <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`} className="footer-contact-link">
                   {SITE_CONFIG.phone}
                 </a>
               </p>
-              <p>
-                ✉️{" "}
+              <p className="footer-address-row">
+                <Mail className="footer-contact-icon" size={15} aria-hidden="true" />
                 <a href={`mailto:${SITE_CONFIG.email}`} className="footer-contact-link">
                   {SITE_CONFIG.email}
                 </a>
@@ -197,7 +220,8 @@ const Footer = () => {
               rel="noopener noreferrer"
               className="btn btn-sm btn-outline-gold mt-2"
             >
-              🗺️ {t("Locate on Google Maps", "வரைபடத்தில் காண்க")}
+              <Map size={15} aria-hidden="true" />
+              <span>{t("Locate on Google Maps", "வரைபடத்தில் காண்க")}</span>
             </a>
           </div>
         </div>

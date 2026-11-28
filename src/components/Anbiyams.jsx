@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { ChevronDown, ChevronUp, Home, Map, MapPin, Search, X } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { anbiyams } from "../data/anbiyams";
 import { useScrollReveal } from "../hooks/useScrollReveal";
@@ -75,7 +76,7 @@ const Anbiyams = () => {
         {/* Search Bar */}
         <div className="anbiyam-search-wrap">
           <div className="search-input-box">
-            <span className="search-icon" aria-hidden="true">🔍</span>
+            <Search className="search-icon" size={18} aria-hidden="true" />
             <input
               type="text"
               className="search-input"
@@ -93,7 +94,7 @@ const Anbiyams = () => {
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
               >
-                ✕
+                <X size={16} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -111,7 +112,7 @@ const Anbiyams = () => {
         <div className="anbiyams-grid">
           {filteredAnbiyams.length === 0 ? (
             <div className="no-results-box">
-              <span className="no-results-icon">🏘️</span>
+              <Home className="no-results-icon" size={44} aria-hidden="true" />
               <p>
                 {t(
                   `No Anbiyam or street matching "${searchQuery}". Please check your search term.`,
@@ -157,7 +158,7 @@ const Anbiyams = () => {
                       <small>{t("streets", "தெருக்கள்")}</small>
                     </div>
                     <span className="accordion-chevron" aria-hidden="true">
-                      {isExpanded ? "▲" : "▼"}
+                      {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </span>
                   </button>
 
@@ -177,7 +178,7 @@ const Anbiyams = () => {
                           return (
                             <li key={sIndex} className="street-item">
                               <div className="street-details">
-                                <span className="street-bullet">📍</span>
+                                <MapPin className="street-bullet" size={16} aria-hidden="true" />
                                 <div>
                                   <span className="street-name">
                                     {highlightText(streetLabel, searchQuery)}
@@ -198,7 +199,7 @@ const Anbiyams = () => {
                                 )}
                                 aria-label={`View ${st.en} on map`}
                               >
-                                <span className="map-icon">🗺️</span>
+                                <Map className="map-icon" size={14} aria-hidden="true" />
                                 <span className="map-text">{t("Map", "வரைபடம்")}</span>
                               </a>
                             </li>

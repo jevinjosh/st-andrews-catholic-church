@@ -5,7 +5,7 @@
 export const ministries = [
   {
     id: 1,
-    icon: "✝",
+    icon: "cross",
     nameEn: "Altar Servers",
     nameTa: "பலிபீட சேவகர்கள்",
     categoryEn: "Liturgical Ministry",
@@ -19,7 +19,7 @@ export const ministries = [
   },
   {
     id: 2,
-    icon: "🌟",
+    icon: "users",
     nameEn: "Youth Ministry",
     nameTa: "இளையோர் பணி",
     categoryEn: "Youth",
@@ -41,7 +41,7 @@ export const ministries = [
   },
   {
     id: 3,
-    icon: "📖",
+    icon: "book-open",
     nameEn: "Catechism",
     nameTa: "மறைக்கல்வி",
     categoryEn: "Faith Formation",
@@ -55,7 +55,7 @@ export const ministries = [
   },
   {
     id: 4,
-    icon: "⚒",
+    icon: "hammer",
     nameEn: "Christian Workers Movement",
     nameTa: "கிறிஸ்தவ தொழிலாளர் இயக்கம்",
     categoryEn: "Social Apostolate",
@@ -69,7 +69,7 @@ export const ministries = [
   },
   {
     id: 5,
-    icon: "🤝",
+    icon: "heart-handshake",
     nameEn: "St. Vincent de Paul Society",
     nameTa: "புனித வின்சென்ட் டி பால் சங்கம்",
     categoryEn: "Charitable Service",
@@ -83,7 +83,7 @@ export const ministries = [
   },
   {
     id: 6,
-    icon: "✨",
+    icon: "sparkles",
     nameEn: "Franciscan Third Order",
     nameTa: "பிரான்சிஸ்கன் மூன்றாம் நிலை",
     categoryEn: "Religious Order",
@@ -97,7 +97,7 @@ export const ministries = [
   },
   {
     id: 7,
-    icon: "🎵",
+    icon: "music",
     nameEn: "Parish Choir",
     nameTa: "பங்கு குழுசங்கீதம்",
     categoryEn: "Liturgical Music",
@@ -121,7 +121,7 @@ export const ministries = [
   },
   {
     id: 8,
-    icon: "🤝",
+    icon: "scale",
     nameEn: "SC/ST Commission",
     nameTa: "SC/ST ஆணையம்",
     categoryEn: "Social Justice",

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { X } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 
 const NAV_ITEMS = [
@@ -193,7 +194,7 @@ const Header = () => {
               }}
               aria-label="Close navigation menu"
             >
-              ✕
+              <X size={20} aria-hidden="true" />
             </button>
           </div>
           <nav aria-label="Mobile navigation">

@@ -1,4 +1,5 @@
 import React from "react";
+import { GraduationCap, MapPin, Scale, Sprout } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
@@ -46,7 +47,8 @@ const Institutions = () => {
 
           <div className="institution-content-side">
             <div className="institution-eyebrow">
-              <span>📍 {t("Kalathiappa Street, Choolai, Chennai", "காளத்தியப்பா தெரு, சூளை, சென்னை")}</span>
+              <MapPin size={15} aria-hidden="true" />
+              <span>{t("Kalathiappa Street, Choolai, Chennai", "காளத்தியப்பா தெரு, சூளை, சென்னை")}</span>
             </div>
             <h3 className="institution-title">
               {t(
@@ -83,15 +85,15 @@ const Institutions = () => {
 
             <div className="institution-features">
               <div className="feat-chip">
-                <span className="feat-icon">🎓</span>
+                <GraduationCap className="feat-icon" size={16} aria-hidden="true" />
                 <span>{t("Academic Excellence", "கல்விச் சிறப்பு")}</span>
               </div>
               <div className="feat-chip">
-                <span className="feat-icon">🌱</span>
+                <Sprout className="feat-icon" size={16} aria-hidden="true" />
                 <span>{t("Character Formation", "நற்பண்பு உருவாக்கம்")}</span>
               </div>
               <div className="feat-chip">
-                <span className="feat-icon">⚖️</span>
+                <Scale className="feat-icon" size={16} aria-hidden="true" />
                 <span>{t("Value-Based Education", "விழுமியக் கல்வி")}</span>
               </div>
             </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { ArrowRight, CalendarDays, Sparkles, X } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { announcements } from "../data/announcements";
 import { useScrollReveal } from "../hooks/useScrollReveal";
@@ -53,13 +54,13 @@ const NewsEvents = () => {
           <div className="ticker-track">
             {dailyUpdates.map((item, index) => (
               <span key={`${item.en}-${index}`} className="ticker-item">
-                <span className="ticker-dot" aria-hidden="true">✦</span>
+                <Sparkles className="ticker-dot" size={13} aria-hidden="true" />
                 {lang === "en" ? item.en : item.ta}
               </span>
             ))}
             {dailyUpdates.map((item, index) => (
               <span key={`${item.en}-dup-${index}`} className="ticker-item" aria-hidden="true">
-                <span className="ticker-dot">✦</span>
+                <Sparkles className="ticker-dot" size={13} />
                 {lang === "en" ? item.en : item.ta}
               </span>
             ))}
@@ -77,7 +78,7 @@ const NewsEvents = () => {
               <article key={item.id} className="news-card card-lift news-card-reveal">
                 <div className="news-banner">
                   <div className="news-date-tag">
-                    <span className="date-icon">🗓️</span>
+                    <CalendarDays className="date-icon" size={15} aria-hidden="true" />
                     <span className="date-text">{date}</span>
                   </div>
                   <span className="news-category-tag">{category}</span>
@@ -94,7 +95,7 @@ const NewsEvents = () => {
                       aria-haspopup="dialog"
                     >
                       <span>{t("Read More", "மேலும் அறிய")}</span>
-                      <span className="btn-arrow">→</span>
+                      <ArrowRight className="btn-arrow" size={15} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -120,7 +121,7 @@ const NewsEvents = () => {
                 onClick={() => setSelectedEvent(null)}
                 aria-label="Close dialog"
               >
-                ✕
+                <X size={18} aria-hidden="true" />
               </button>
 
               <div className="modal-header">
@@ -128,7 +129,8 @@ const NewsEvents = () => {
                   {lang === "en" ? selectedEvent.category : selectedEvent.categoryTa}
                 </span>
                 <span className="modal-date">
-                  🗓️ {lang === "en" ? selectedEvent.dateEn : selectedEvent.dateTa}
+                  <CalendarDays size={15} aria-hidden="true" />
+                  <span>{lang === "en" ? selectedEvent.dateEn : selectedEvent.dateTa}</span>
                 </span>
               </div>
 

@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { Bird, ChevronLeft, ChevronRight, Church, Landmark, Sparkles, X, ZoomIn } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { galleryData } from "../data/gallery";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const CATEGORIES = [
-  { id: "interiors", en: "Interiors", ta: "உட்புறம்", icon: "🏛️" },
-  { id: "exteriors", en: "Exteriors", ta: "வெளிப்புறம்", icon: "⛪" },
-  { id: "events", en: "Events & Feast", ta: "நிகழ்வுகள் & திருவிழா", icon: "🎉" },
-  { id: "convent", en: "Convent", ta: "கன்னியர் மடம்", icon: "🕊️" },
+  { id: "interiors", en: "Interiors", ta: "உட்புறம்", Icon: Landmark },
+  { id: "exteriors", en: "Exteriors", ta: "வெளிப்புறம்", Icon: Church },
+  { id: "events", en: "Events & Feast", ta: "நிகழ்வுகள் & திருவிழா", Icon: Sparkles },
+  { id: "convent", en: "Convent", ta: "கன்னியர் மடம்", Icon: Bird },
 ];
 
 const Gallery = () => {
@@ -84,25 +85,30 @@ const Gallery = () => {
 
         {/* Category Tabs */}
         <div className="gallery-tabs" role="tablist">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === cat.id}
-              className={`gallery-tab-btn${activeCategory === cat.id ? " active" : ""}`}
-              onClick={() => {
-                setActiveCategory(cat.id);
-                setLightboxIndex(null);
-              }}
-            >
-              <span className="tab-icon">{cat.icon}</span>
-              <span>{lang === "en" ? cat.en : cat.ta}</span>
-              <span className="tab-count">
-                ({galleryData[cat.id]?.length || 0})
-              </span>
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const TabIcon = cat.Icon;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === cat.id}
+                className={`gallery-tab-btn${activeCategory === cat.id ? " active" : ""}`}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setLightboxIndex(null);
+                }}
+              >
+                <span className="tab-icon" aria-hidden="true">
+                  <TabIcon size={16} />
+                </span>
+                <span>{lang === "en" ? cat.en : cat.ta}</span>
+                <span className="tab-count">
+                  ({galleryData[cat.id]?.length || 0})
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Gallery Grid */}
@@ -138,7 +144,7 @@ const Gallery = () => {
                   }}
                 >
                   <div className="gallery-overlay">
-                    <span className="gallery-zoom-icon" aria-hidden="true">🔍</span>
+                    <ZoomIn className="gallery-zoom-icon" size={28} aria-hidden="true" />
                     <span className="gallery-caption">{caption}</span>
                   </div>
                 </div>
@@ -177,7 +183,7 @@ const Gallery = () => {
                 onClick={closeLightbox}
                 aria-label="Close Lightbox"
               >
-                ✕
+                <X size={24} aria-hidden="true" />
               </button>
 
               <button
@@ -185,7 +191,7 @@ const Gallery = () => {
                 onClick={showPrev}
                 aria-label="Previous image"
               >
-                ❮
+                <ChevronLeft size={24} aria-hidden="true" />
               </button>
 
               <button
@@ -193,7 +199,7 @@ const Gallery = () => {
                 onClick={showNext}
                 aria-label="Next image"
               >
-                ❯
+                <ChevronRight size={24} aria-hidden="true" />
               </button>
 
               <div

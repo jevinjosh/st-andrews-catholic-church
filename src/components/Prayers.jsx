@@ -1,4 +1,5 @@
 import React from "react";
+import { Cross } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
@@ -27,7 +28,7 @@ const Prayers = () => {
 
         <div className="prayer-card card-lift prayer-reveal">
           <div className="prayer-backdrop" aria-hidden="true" />
-          <div className="prayer-cross-icon" aria-hidden="true">✝</div>
+          <Cross className="prayer-cross-icon" size={38} strokeWidth={1.75} aria-hidden="true" />
 
           <div className="prayer-body">
             {lang === "en" ? (

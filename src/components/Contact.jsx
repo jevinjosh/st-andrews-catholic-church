@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ArrowUpRight, CheckCircle2, Church, HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { SITE_CONFIG } from "../data/config";
 import { useScrollReveal } from "../hooks/useScrollReveal";
@@ -57,7 +58,9 @@ const Contact = () => {
               </h3>
 
               <div className="contact-item">
-                <div className="contact-icon-box">📍</div>
+                <div className="contact-icon-box" aria-hidden="true">
+                  <MapPin size={20} />
+                </div>
                 <div className="contact-item-text">
                   <span className="contact-label">{t("Church Address", "முகவரி")}</span>
                   <address className="contact-value not-italic">
@@ -70,13 +73,15 @@ const Contact = () => {
                     className="directions-link"
                   >
                     <span>{t("Open in Google Maps", "கூகிள் வரைபடத்தில் திறக்க")}</span>
-                    <span>↗</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>
               </div>
 
               <div className="contact-item">
-                <div className="contact-icon-box">📞</div>
+                <div className="contact-icon-box" aria-hidden="true">
+                  <Phone size={20} />
+                </div>
                 <div className="contact-item-text">
                   <span className="contact-label">{t("Telephone", "தொலைபேசி")}</span>
                   <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`} className="contact-value contact-link">
@@ -86,7 +91,9 @@ const Contact = () => {
               </div>
 
               <div className="contact-item">
-                <div className="contact-icon-box">✉️</div>
+                <div className="contact-icon-box" aria-hidden="true">
+                  <Mail size={20} />
+                </div>
                 <div className="contact-item-text">
                   <span className="contact-label">{t("Email Address", "மின்னஞ்சல்")}</span>
                   <a href={`mailto:${SITE_CONFIG.email}`} className="contact-value contact-link">
@@ -96,7 +103,9 @@ const Contact = () => {
               </div>
 
               <div className="contact-item">
-                <div className="contact-icon-box">⛪</div>
+                <div className="contact-icon-box" aria-hidden="true">
+                  <Church size={20} />
+                </div>
                 <div className="contact-item-text">
                   <span className="contact-label">{t("Archdiocese", "உயர் மறைமாவட்டம்")}</span>
                   <span className="contact-value">
@@ -121,7 +130,8 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className="btn btn-sm btn-outline-gold"
                 >
-                  {t("Get Directions", "வழித்தடம்")} ↗
+                  <span>{t("Get Directions", "வழித்தடம்")}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
               <div className="map-iframe-container">
@@ -143,7 +153,10 @@ const Contact = () => {
           <div className="petition-form-column">
             <div className="petition-card card-lift">
               <div className="petition-header">
-                <span className="petition-badge">🙏 {t("Prayer & Service Request", "செப மற்றும் திருப்பலி விண்ணப்பம்")}</span>
+                <span className="petition-badge">
+                  <HeartHandshake size={15} aria-hidden="true" />
+                  <span>{t("Prayer & Service Request", "செப மற்றும் திருப்பலி விண்ணப்பம்")}</span>
+                </span>
                 <h3 className="petition-title">
                   {t("Submit Your Prayer Petition", "உங்கள் செப விண்ணப்பத்தை சமர்ப்பிக்கவும்")}
                 </h3>
@@ -157,7 +170,7 @@ const Contact = () => {
 
               {formSubmitted ? (
                 <div className="form-success-box" role="status" aria-live="polite">
-                  <span className="success-icon">✨</span>
+                  <CheckCircle2 className="success-icon" size={40} aria-hidden="true" />
                   <h4>{t("Thank You!", "நன்றி!")}</h4>
                   <p>
                     {t(
@@ -258,7 +271,8 @@ const Contact = () => {
                   </div>
 
                   <button type="submit" className="btn btn-gold btn-ripple btn-block">
-                    <span>🙏 {t("Send Prayer Petition", "செப விண்ணப்பத்தை அனுப்புங்கள்")}</span>
+                    <HeartHandshake size={18} aria-hidden="true" />
+                    <span>{t("Send Prayer Petition", "செப விண்ணப்பத்தை அனுப்புங்கள்")}</span>
                   </button>
 
                   <small className="form-privacy-note">

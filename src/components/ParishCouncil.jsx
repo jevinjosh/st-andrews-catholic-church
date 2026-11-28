@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Award, Bird, Briefcase, ClipboardList, Cross, PenLine, Users, ZoomIn } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import ImageLightbox from "./ImageLightbox";
@@ -11,7 +12,7 @@ const COUNCIL_MEMBERS = [
     nameTa: "அருட்தந்தை பிரான்சிஸ் சேவியர்",
     designationEn: "Parish Priest",
     designationTa: "பங்குத்தந்தை",
-    icon: "✝",
+    Icon: Cross,
     isPrimary: true,
   },
   {
@@ -21,7 +22,7 @@ const COUNCIL_MEMBERS = [
     nameTa: "திரு. அருள் ராஜ்",
     designationEn: "Lay Leadership",
     designationTa: "பங்கு பிரதிநிதி",
-    icon: "⭐",
+    Icon: Award,
     image: "/assets/images/arul-raj.jpe",
   },
   {
@@ -31,7 +32,7 @@ const COUNCIL_MEMBERS = [
     nameTa: "திரு. வினோத் குமார்",
     designationEn: "Administration",
     designationTa: "நிர்வாகம்",
-    icon: "📋",
+    Icon: ClipboardList,
     image: "/assets/images/vinod-kumar.png",
   },
   {
@@ -41,7 +42,7 @@ const COUNCIL_MEMBERS = [
     nameTa: "திரு. பிரபாகர்",
     designationEn: "Administration",
     designationTa: "நிர்வாகம்",
-    icon: "✍️",
+    Icon: PenLine,
   },
   {
     roleEn: "Finance Secretary",
@@ -50,7 +51,7 @@ const COUNCIL_MEMBERS = [
     nameTa: "திரு. பிரெட்ரிக்",
     designationEn: "Finance & Accounts",
     designationTa: "நிதி & கணக்குகள்",
-    icon: "💼",
+    Icon: Briefcase,
     image: "/assets/images/fredrick.jpe",
   },
   {
@@ -60,7 +61,7 @@ const COUNCIL_MEMBERS = [
     nameTa: "அருட்சகோதரி ஜெயராணி",
     designationEn: "Religious Community",
     designationTa: "சன்னியாச சமூகம்",
-    icon: "🕊️",
+    Icon: Bird,
   },
   {
     roleEn: "Anbia Coordinator",
@@ -69,7 +70,7 @@ const COUNCIL_MEMBERS = [
     nameTa: "செல்வி / திருமதி. ஹேரியட்",
     designationEn: "24 Anbiyams Coordination",
     designationTa: "24 அன்பியங்கள் ஒருங்கிணைப்பு",
-    icon: "🤝",
+    Icon: Users,
     image: "/assets/images/hariet.jpe",
   },
 ];
@@ -102,6 +103,7 @@ const ParishCouncil = () => {
           {COUNCIL_MEMBERS.map((member, idx) => {
             const image = member.image || "/assets/images/church-hero.png";
             const name = lang === "en" ? member.nameEn : member.nameTa;
+            const MemberIcon = member.Icon;
             return (
               <div key={idx} className={`council-card${member.isPrimary ? " primary-council-card" : ""}`}>
                 <div
@@ -109,7 +111,11 @@ const ParishCouncil = () => {
                   style={{ "--council-image": `url('${image}')` }}
                   aria-hidden="true"
                 >
-                  {!member.image && <span className="council-icon-circle">{member.icon}</span>}
+                  {!member.image && (
+                    <span className="council-icon-circle">
+                      <MemberIcon size={24} />
+                    </span>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -117,7 +123,9 @@ const ParishCouncil = () => {
                   aria-label={t(`Enlarge ${name} image`, `${name} படத்தை பெரிதாக்கு`)}
                   onClick={() => setLightboxImage({ image, alt: name })}
                 >
-                  <span className="zoom-hint-badge" aria-hidden="true">🔍</span>
+                  <span className="zoom-hint-badge" aria-hidden="true">
+                    <ZoomIn size={15} />
+                  </span>
                 </button>
                 <div className="council-meta">
                   <span className="council-role-badge">

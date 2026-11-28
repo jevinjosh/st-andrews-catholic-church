@@ -1,8 +1,30 @@
 import React, { useState } from "react";
+import {
+  BookOpen,
+  Cross,
+  Hammer,
+  HeartHandshake,
+  Music,
+  Scale,
+  Sparkles,
+  Users,
+  ZoomIn,
+} from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { ministries } from "../data/ministries";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import ImageLightbox from "./ImageLightbox";
+
+const MINISTRY_ICONS = {
+  cross: Cross,
+  users: Users,
+  "book-open": BookOpen,
+  hammer: Hammer,
+  "heart-handshake": HeartHandshake,
+  sparkles: Sparkles,
+  music: Music,
+  scale: Scale,
+};
 
 const ministryArt = [
   "/assets/images/church-hero.png",
@@ -67,11 +89,15 @@ const Ministries = () => {
                       aria-label={t("Enlarge English Choir image", "ஆங்கில குழுமப் படத்தை பெரிதாக்கு")}
                       onClick={() => setLightboxImage({ image: englishChoirImage, alt: t("English Choir", "ஆங்கில குழுமம்") })}
                     >
-                      <span className="zoom-hint-badge" aria-hidden="true">🔍</span>
+                      <span className="zoom-hint-badge" aria-hidden="true">
+                        <ZoomIn size={15} />
+                      </span>
                     </button>
                     <div className="ministry-overlay">
                       <div className="ministry-card-top">
-                        <div className="ministry-icon-badge" aria-hidden="true">🎵</div>
+                        <div className="ministry-icon-badge" aria-hidden="true">
+                          <Music size={22} />
+                        </div>
                         <span className="ministry-category">{t("Liturgical Music", "வழிபாட்டு இசை")}</span>
                       </div>
                       <h3 className="ministry-name">{t("English Choir", "ஆங்கில குழுமம்")}</h3>
@@ -96,11 +122,15 @@ const Ministries = () => {
                       aria-label={t("Enlarge Tamil Choir image", "தமிழ் குழுமப் படத்தை பெரிதாக்கு")}
                       onClick={() => setLightboxImage({ image: tamilChoirImage, alt: t("Tamil Choir", "தமிழ் குழுமம்") })}
                     >
-                      <span className="zoom-hint-badge" aria-hidden="true">🔍</span>
+                      <span className="zoom-hint-badge" aria-hidden="true">
+                        <ZoomIn size={15} />
+                      </span>
                     </button>
                     <div className="ministry-overlay">
                       <div className="ministry-card-top">
-                        <div className="ministry-icon-badge" aria-hidden="true">🎵</div>
+                        <div className="ministry-icon-badge" aria-hidden="true">
+                          <Music size={22} />
+                        </div>
                         <span className="ministry-category">{t("Liturgical Music", "வழிபாட்டு இசை")}</span>
                       </div>
                       <h3 className="ministry-name">{t("Tamil Choir", "தமிழ் குழுமம்")}</h3>
@@ -133,11 +163,18 @@ const Ministries = () => {
                   aria-label={t(`Enlarge ${name} image`, `${name} படத்தை பெரிதாக்கு`)}
                   onClick={() => setLightboxImage({ image, alt: name })}
                 >
-                  <span className="zoom-hint-badge" aria-hidden="true">🔍</span>
+                  <span className="zoom-hint-badge" aria-hidden="true">
+                    <ZoomIn size={15} />
+                  </span>
                 </button>
                 <div className="ministry-overlay">
                   <div className="ministry-card-top">
-                    <div className="ministry-icon-badge">{min.icon}</div>
+                    <div className="ministry-icon-badge" aria-hidden="true">
+                      {(() => {
+                        const MinistryIcon = MINISTRY_ICONS[min.icon] || Cross;
+                        return <MinistryIcon size={22} />;
+                      })()}
+                    </div>
                     <span className="ministry-category">{category}</span>
                   </div>
 

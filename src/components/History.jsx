@@ -1,4 +1,5 @@
 import React from "react";
+import { Bird, Church, Cross, Landmark, Star } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
@@ -51,7 +52,7 @@ const History = () => {
 
           <div className="timeline-item timeline-left">
             <div className="timeline-marker">
-              <span className="marker-icon">⛪</span>
+              <Church className="marker-icon" size={20} aria-hidden="true" />
             </div>
             <div className="timeline-media" style={{ backgroundImage: `url('${historyImages[0]}')` }} aria-hidden="true" />
             <div className="timeline-content card-lift">
@@ -77,7 +78,7 @@ const History = () => {
 
           <div className="timeline-item timeline-right">
             <div className="timeline-marker">
-              <span className="marker-icon">🕊️</span>
+              <Bird className="marker-icon" size={20} aria-hidden="true" />
             </div>
             <div className="timeline-media" style={{ backgroundImage: `url('${historyImages[1]}')` }} aria-hidden="true" />
             <div className="timeline-content card-lift">
@@ -101,19 +102,19 @@ const History = () => {
                 </p>
                 <ul className="daughter-parishes-grid">
                   <li>
-                    <span className="bullet-cross">✦</span>
+                    <Cross className="bullet-cross" size={14} aria-hidden="true" />
                     <span>{t("The Votive Shrine (Kilpauk)", "தி வோட்டிவ் திருத்தலம் (கீழ்ப்பாக்கம்)")}</span>
                   </li>
                   <li>
-                    <span className="bullet-cross">✦</span>
+                    <Cross className="bullet-cross" size={14} aria-hidden="true" />
                     <span>{t("Our Lady of Lourdes Shrine (Perambur)", "எங்கள் லூர்து அன்னை திருத்தலம் (பெரம்பூர்)")}</span>
                   </li>
                   <li>
-                    <span className="bullet-cross">✦</span>
+                    <Cross className="bullet-cross" size={14} aria-hidden="true" />
                     <span>{t("St. Joseph’s Church (Vepery)", "புனித யோசேப்பு தேவாலயம் (வேப்பேரி)")}</span>
                   </li>
                   <li>
-                    <span className="bullet-cross">✦</span>
+                    <Cross className="bullet-cross" size={14} aria-hidden="true" />
                     <span>{t("St. Anthony’s Church (Pudupet)", "புனித அந்தோணியார் தேவாலயம் (புதுப்பேட்டை)")}</span>
                   </li>
                 </ul>
@@ -123,7 +124,7 @@ const History = () => {
 
           <div className="timeline-item timeline-left">
             <div className="timeline-marker">
-              <span className="marker-icon">🏛️</span>
+              <Landmark className="marker-icon" size={20} aria-hidden="true" />
             </div>
             <div className="timeline-media" style={{ backgroundImage: `url('${historyImages[2]}')` }} aria-hidden="true" />
             <div className="timeline-content card-lift">
@@ -149,7 +150,7 @@ const History = () => {
 
           <div className="timeline-item timeline-right">
             <div className="timeline-marker">
-              <span className="marker-icon">🌟</span>
+              <Star className="marker-icon" size={20} aria-hidden="true" />
             </div>
             <div className="timeline-media" style={{ backgroundImage: `url('${historyImages[3]}')` }} aria-hidden="true" />
             <div className="timeline-content card-lift">

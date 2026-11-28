@@ -611,6 +611,9 @@ body.lang-ta .mobile-brand-sub {
   padding: 0.35rem 0.5rem;
   line-height: 1;
   border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
@@ -655,13 +658,15 @@ body.lang-ta .mobile-nav-link {
    ============================================================ */
 .hero-section {
   position: relative;
-  min-height: min(100svh, 880px);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding-top: calc(var(--header-height) + 2rem);
-  padding-bottom: 4.5rem;
+  padding-bottom: 3rem;
   overflow: hidden;
   color: #FFFFFF;
   text-align: center;
@@ -669,8 +674,7 @@ body.lang-ta .mobile-nav-link {
 
 .hero-bg-container {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
@@ -678,22 +682,23 @@ body.lang-ta .mobile-nav-link {
 }
 
 .hero-bg-media {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   background-size: cover;
-  background-position: center 40%;
+  background-position: center center;
   background-repeat: no-repeat;
   background-color: var(--color-dark-navy);
   filter: brightness(1.02) saturate(1.08) contrast(1.02);
-  transform: scale(1.04);
 }
 
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 1;
   background: linear-gradient(
     90deg,
     rgba(13, 13, 13, 0.82) 0%,
@@ -738,6 +743,7 @@ body.lang-ta .mobile-nav-link {
 
 .eyebrow-cross {
   color: var(--color-gold);
+  flex-shrink: 0;
 }
 
 .hero-title {
@@ -971,21 +977,6 @@ body.lang-ta .btn {
 
 .highlight-icon {
   display: none;
-}
-
-.hero-bottom-curve {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 50px;
-  z-index: 3;
-}
-
-.hero-bottom-curve svg {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 /* ============================================================
@@ -1258,7 +1249,8 @@ body.lang-ta .btn {
 }
 
 .marker-icon {
-  font-size: 1.2rem;
+  color: var(--color-burgundy);
+  flex-shrink: 0;
 }
 
 .timeline-content {
@@ -1362,6 +1354,7 @@ body.lang-ta .btn {
 
 .bullet-cross {
   color: var(--color-gold);
+  flex-shrink: 0;
 }
 
 /* ============================================================
@@ -1619,8 +1612,8 @@ body.lang-ta .btn {
 .search-icon {
   position: absolute;
   left: 1.25rem;
-  font-size: 1.2rem;
   color: var(--color-text-secondary);
+  pointer-events: none;
 }
 
 .search-input {
@@ -1650,6 +1643,9 @@ body.lang-ta .btn {
   font-size: 1rem;
   color: var(--color-text-secondary);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .search-stats {
@@ -1755,10 +1751,13 @@ body.lang-ta .btn {
 }
 
 .accordion-chevron {
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--color-gold);
   transition: transform 0.25s ease;
   margin-left: 0.5rem;
+  flex-shrink: 0;
 }
 
 .accordion-collapse {
@@ -1815,7 +1814,8 @@ body.lang-ta .btn {
 }
 
 .street-bullet {
-  font-size: 0.9rem;
+  color: var(--color-gold);
+  flex-shrink: 0;
 }
 
 .street-name {
@@ -1863,9 +1863,9 @@ body.lang-ta .btn {
 }
 
 .no-results-icon {
-  font-size: 3rem;
+  color: var(--color-gold);
   display: block;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
 }
 
 /* ============================================================
@@ -2559,6 +2559,9 @@ body.lang-ta .btn {
 }
 
 .institution-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-burgundy);
@@ -2582,6 +2585,11 @@ body.lang-ta .btn {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.feat-icon {
+  color: var(--color-burgundy);
+  flex-shrink: 0;
 }
 
 .feat-chip {
@@ -2786,6 +2794,9 @@ body.lang-ta .btn {
 }
 
 .modal-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--color-text-secondary);
 }
 
@@ -2850,6 +2861,12 @@ body.lang-ta .btn {
   color: #FFFFFF;
   border-color: var(--color-burgundy);
   box-shadow: 0 4px 14px rgba(31, 81, 56, 0.25);
+}
+
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tab-count {
@@ -3109,9 +3126,9 @@ body.lang-ta .btn {
 }
 
 .prayer-cross-icon {
-  font-size: 2.5rem;
+  display: block;
   color: var(--color-gold);
-  margin-bottom: 1.5rem;
+  margin: 0 auto 1.5rem;
 }
 
 .prayer-opening {
@@ -3218,6 +3235,7 @@ body.lang-ta .btn {
   height: 44px;
   border-radius: 12px;
   background: rgba(31, 81, 56, 0.08);
+  color: var(--color-burgundy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3307,7 +3325,9 @@ body.lang-ta .btn {
 }
 
 .petition-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -3379,9 +3399,9 @@ body.lang-ta .btn {
 }
 
 .success-icon {
-  font-size: 2.5rem;
+  color: var(--color-burgundy);
   display: block;
-  margin-bottom: 0.75rem;
+  margin: 0 auto 0.75rem;
 }
 
 .form-success-box h4 {
@@ -3429,8 +3449,8 @@ body.lang-ta .btn {
 }
 
 .footer-cross {
-  font-size: 2rem;
   color: var(--color-gold);
+  flex-shrink: 0;
 }
 
 .footer-title {
@@ -3556,6 +3576,18 @@ body.lang-ta .btn {
   margin-bottom: 0.65rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
+}
+
+.footer-address-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.footer-contact-icon {
+  color: var(--color-light-gold);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
 }
 
 .footer-contact-link {
@@ -3814,9 +3846,10 @@ body.lang-ta .btn {
     gap: 0.35rem;
   }
   .hero-section {
+    min-height: 100vh;
     min-height: 100svh;
-    padding-top: calc(var(--header-height) + 3rem);
-    padding-bottom: 4rem;
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 3rem;
   }
   .hero-content {
     width: 100%;
